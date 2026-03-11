@@ -1,0 +1,14 @@
+{
+  "name": "post-codegen-format",
+  "description": "Auto-format Java files with google-java-format after code generation tools write .java files",
+  "event": "postToolUse",
+  "toolNames": ["editFiles", "createFile"],
+  "filePatterns": ["**/*.java"],
+  "steps": [
+    {
+      "type": "terminal",
+      "command": "if command -v google-java-format >/dev/null 2>&1; then find . -name '*.java' -newer .github/hooks/post-codegen.json -exec google-java-format --replace {} +; else echo 'google-java-format not installed — skipping auto-format'; fi",
+      "description": "Run google-java-format on newly created/modified Java files"
+    }
+  ]
+}
